@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hệ thống kiểm tra bài tập</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f0f2f5;
+}
+
+.header{
+background:#2c3e50;
+color:white;
+padding:15px;
+text-align:center;
+font-weight:bold;
+}
+
+.box{
+max-width:400px;
+margin:40px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+input,select,button{
+width:100%;
+padding:12px;
+margin-top:10px;
+font-size:16px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+background:#2c3e50;
+color:white;
+border:none;
+}
+
+#msg{
+margin-top:15px;
+font-weight:bold;
+text-align:center;
+}
+
+/* surprise */
+
+#surprise{
+display:none;
+height:100vh;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+text-align:center;
+padding:30px;
+color:white;
+position:relative;
+overflow:hidden;
+}
+
+.card{
+background:white;
+color:#444;
+padding:25px;
+border-radius:15px;
+max-width:500px;
+margin:auto;
+}
+
+.card h1{
+color:#e91e63;
+}
+
+.flower{
+position:absolute;
+top:-20px;
+animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-20px);}
+100%{transform:translateY(110vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="main">
+
+<div class="header">
+HỆ THỐNG KIỂM TRA BÀI TẬP
+</div>
+
+<div class="box">
+
+<input id="msv" placeholder="Nhập mã sinh viên">
+
+<select id="gender">
+<option value="">Chọn giới tính</option>
+<option value="nu">Nữ</option>
+<option value="nam">Nam</option>
+</select>
+
+<button onclick="check()">Kiểm tra</button>
+
+<p id="msg"></p>
+
+</div>
+
+</div>
+
+
+<div id="surprise">
+
+<div class="card">
+
+<h1>💐 Chúc mừng 8/3 💐</h1>
+
+<h2 id="name"></h2>
+
+<p>
+
+Nhân ngày Quốc tế Phụ nữ 8/3,  
+chúc bạn luôn xinh đẹp, rạng rỡ và tràn đầy năng lượng tích cực.
+
+Chúc bạn học tập thật tốt và đạt được nhiều thành công
+trên con đường mình đã chọn.
+
+Hy vọng mỗi ngày của bạn đều tràn ngập niềm vui
+và thật nhiều tiếng cười.
+
+Chúc bạn một ngày 8/3 thật hạnh phúc! 🌸
+
+</p>
+
+</div>
+
+</div>
+
+
+<script>
+
+const students = {
+
+"B25DCTM001":"Nguyễn Đào Phúc An",
+"B25DCQT001":"Nguyễn Phúc Thái An",
+"B25DCQT004":"Bùi Lan Anh",
+"B25DCBC005":"Nguyễn Phương Anh",
+"B25DCQT017":"Trương Hồ Hải Anh",
+"B25DCQT199":"Nguyễn Hồng Ánh",
+"B25DCTM018":"Nguyễn Lan Châu",
+"B25DCQT026":"Nguyễn Thị Quỳnh Chi",
+"B25DCTM021":"Bùi Đức Cường",
+"B25DCQT031":"Nguyễn Hoàng Dung",
+"B25DCQT033":"Quế Xuân Dũng",
+"B25DCQT036":"Nguyễn Tùng Dương",
+"B25DCQT037":"Phạm Hoàng Dương",
+"B25DCQT204":"Nguyễn Ngọc Đại",
+"B25DCQT212":"Đỗ Minh Đức",
+"B25DCBC035":"Ninh Thị Thu Hằng",
+"B25DCQT040":"Hoàng Nguyễn Trọng Hiếu",
+"B25DCQT047":"Trần Triệu Hoa",
+"B25DCQT048":"Phạm Huy Hoàng",
+"B25DCQT049":"Trần Việt Hoàng",
+"B25DCQT061":"Đặng Hữu Lê Hùng",
+"B25DCQT054":"Đinh Quang Huy",
+"B25DCTM044":"Lê Hoàng Xuân Huy",
+"B25DCQT052":"Nguyễn Gia Huy",
+"B25DCTM045":"Lương Khánh Huyền",
+"B25DCTM048":"Nguyễn Thanh Huyền",
+"B25DCQT063":"Nguyễn Việt Hưng",
+"B25DCQT071":"Vũ Việt Khang",
+"B25DCQT095":"Đặng Đan Lê",
+"B25DCQT088":"Vũ Bảo Linh",
+"B25DCQT093":"Nguyễn Thị A Ly",
+"B25DCQT098":"Mẫn Thị Mai",
+"B25DCQT103":"Lưu Đức Minh",
+"B25DCQT107":"Nguyễn Đức Minh",
+"B25DCQT108":"Phạm Ngọc Đức Minh",
+"B25DCQT111":"Nguyễn Thị Trà My",
+"B25DCTM089":"Nguyễn Thị Trà My",
+"B25DCQT119":"Trần Bá Nam",
+"B25DCTM093":"Nguyễn Thúy Nga",
+"B25DCQT123":"Nguyễn Hoàng Nguyên",
+"B25DCQT124":"Nhữ Mạnh Nguyên",
+"B25DCQT142":"Phạm Văn Phúc",
+"B25DCTM109":"Phùng Lê Mai Phương",
+"B25DCQT149":"Đỗ Văn Quyết",
+"B25DCLQ068":"Trần Thị Như Quỳnh",
+"B25DCTM147":"Văn Quốc Tài",
+"B25DCQT154":"Nguyễn Thị Phương Thanh",
+"B25DCQT165":"Trần Ngọc Thắng",
+"B25DCTM124":"Phạm Phương Thuý",
+"B25DCTM128":"Cao Thị Minh Thư",
+"B25DCLQ084":"Nguyễn Phúc Thức",
+"B25DCQT188":"Nguyễn Trọng Việt"
+
+};
+
+function check(){
+
+var msv=document.getElementById("msv").value.trim().toUpperCase();
+var gender=document.getElementById("gender").value;
+
+if(!students[msv]){
+document.getElementById("msg").innerText="Không tìm thấy mã sinh viên.";
+return;
+}
+
+if(gender==="nam"){
+document.getElementById("msg").innerText=
+"Chúc bạn một ngày tốt lành nhưng hôm nay dành cho các bạn nữ nhé 😄";
+return;
+}
+
+if(gender==="nu"){
+
+document.getElementById("main").style.display="none";
+document.getElementById("surprise").style.display="block";
+
+document.getElementById("name").innerText=students[msv];
+
+createFlowers();
+
+}
+
+}
+
+function createFlowers(){
+
+for(let i=0;i<15;i++){
+
+let flower=document.createElement("div");
+
+flower.className="flower";
+
+flower.innerHTML="🌸";
+
+flower.style.left=Math.random()*100+"%";
+
+flower.style.fontSize=(20+Math.random()*20)+"px";
+
+flower.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.getElementById("surprise").appendChild(flower);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
